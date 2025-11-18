@@ -1,0 +1,29 @@
+[project]
+name = "gradio-ome-zarr-demo"
+version = "0.1.0"
+description = "Interactive OME-Zarr viewer with Gradio for the CZI AI Learning Week 2025 Build and Share session workshop"
+readme = "README.md"
+authors = [
+    { name = "Sricharan Reddy Varra", email = "sricharan.varra@czbiohub.org" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "gradio",
+    "iohub==0.3.0a2",
+    "more-itertools>=10.5.0",
+    "spatial-image>=1.2.3",
+    "xarray[accel,parallel]>=2025.11.0",
+]
+
+[project.scripts]
+gradio-ome-zarr-demo = "gradio_ome_zarr_demo:main"
+download-zarr-data = "gradio_ome_zarr_demo.download_data:main"
+
+[build-system]
+requires = ["uv_build>=0.9.9,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
